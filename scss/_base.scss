@@ -1,0 +1,235 @@
+//
+// BASE — Reset, typo, accessibilité globale
+//
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Reset léger
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  font-family: $font-base;
+  font-size: 1.0625rem;  // 17px mobile (etait 16px)
+  line-height: $lh-base;
+  color: $color-noir;
+  background: $color-bg;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Typo de base
+h1, h2, h3, h4 {
+  font-family: $font-base;
+  color: $color-brique;
+  line-height: $lh-tight;
+  margin: 0 0 $s-3;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+h1 { font-size: 1.625rem; }    // 26px mobile (etait 24px)
+h2 { font-size: 1.25rem; }     // 20px mobile (etait 17px)
+h3 { font-size: 1.0625rem; font-weight: 700; }  // 17px mobile (etait 14px)
+p  { margin: 0 0 $s-3; }
+
+a {
+  color: $color-brique;
+  text-decoration: none;
+  font-weight: 600;
+  &:hover { text-decoration: underline; }
+  &:focus-visible { @include focus-ring; }
+}
+
+img, picture { max-width: 100%; height: auto; display: block; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+button { cursor: pointer; }
+
+// Skip link (accessibilité clavier)
+.skip-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(-100%);   // toujours cache au-dessus, peu importe sa hauteur
+  background: $color-noir;
+  color: #fff;
+  padding: $s-3 $s-4;
+  z-index: $z-toast;
+  font-weight: 700;
+  transition: transform $transition-base;
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+// Focus visible global
+:focus-visible {
+  @include focus-ring;
+}
+
+// Visually hidden (utilitaire)
+.sr-only { @include sr-only; }
+
+// Animations
+@keyframes skeleton-shine {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.4s ease both; }
+
+// Reduced motion (WCAG)
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// Container
+.container { @include container; }
+
+// Page layout
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main { flex: 1; }
+
+// Status messages (a11y)
+.status-message {
+  padding: $s-4;
+  border-radius: $r-md;
+  margin: $s-4 0;
+  font-weight: 600;
+  &.error {
+    background: lighten($color-error, 45%);
+    color: $color-error;
+    border: 1px solid lighten($color-error, 30%);
+  }
+  &.empty {
+    background: $color-bg-soft;
+    color: $color-muted;
+    text-align: center;
+    border: 1px dashed $color-line;
+  }
+}
+
+// Scaling typo plus genereux sur grands ecrans
+@include tablet {
+  body { font-size: 1.25rem; }     // 20px
+  h1   { font-size: 2.5rem; }      // 40px
+  h2   { font-size: 1.75rem; }     // 28px
+  h3   { font-size: 1.375rem; }    // 22px
+  // Textes "petits" - bump aussi sur tablette
+  .event-meta, .event-link,
+  .pagination li button,
+  .footer-section p, .footer-section a,
+  .form-group .error-message,
+  small { font-size: 1.0625rem; }  // 17px (etait 15px)
+}
+@include desktop {
+  body { font-size: 1.375rem; }    // 22px
+  h1   { font-size: 3rem; }        // 48px
+  h2   { font-size: 2rem; }        // 32px
+  h3   { font-size: 1.5rem; }      // 24px
+  .event-meta, .event-link,
+  .pagination li button,
+  .footer-section p, .footer-section a,
+  .form-group .error-message,
+  small { font-size: 1.125rem; }   // 18px
+  // Liens nav header plus grands aussi
+  .main-nav a { font-size: 1.125rem; }
+}
+
+// Variations de poids Nunito
+strong, b   { font-weight: 800; }
+em, i       { font-style: italic; }
+small       { font-weight: 400; font-size: $fs-small; }
+
+// MODE SOMBRE - gris neutres + accents accessibles
+[data-theme="dark"] {
+  body {
+    background: #1a1a1a;
+    color: #f0f0f0;
+  }
+  h1, h2, h3, h4 { color: #f4a96e; }  // ocre clair, contraste 7.5:1 sur #1a1a1a
+  a              { color: #f4a96e; }
+  a:hover        { color: #ffc491; }
+
+  .status-message.empty {
+    background: #2a2a2a;
+    color: #b8b8b8;
+    border-color: rgba(255,255,255,0.1);
+  }
+}
+
+// Dark mode : balayage exhaustif des couleurs texte 
+[data-theme="dark"] {
+  // tous textes vermillon/brique du mode clair -> clair
+  .event-title,
+  .event-meta,
+  .detail-info-item dd,
+  .detail-description,
+  .favoris-page p,
+  .accordion-trigger,
+  .accordion-panel,
+  .form-group label,
+  .mobile-nav-list a,
+  .logo,
+  .breadcrumbs li[aria-current="page"] { color: #f0f0f0; }
+
+  // accents ocre/brique -> ocre clair
+  .event-link,
+  .detail-info-item dt,
+  .responsible h2,
+  .breadcrumbs a:hover,
+  .favoris-header h1,
+  .related h2 { color: #f4a96e; }
+
+  // pagination
+  .pagination li button,
+  .pagination li a {
+    color: #f0f0f0;
+    &[aria-current="page"], &[aria-current="true"] { color: #f4a96e; }
+    &:hover { background: #2a2a2a; }
+    &:disabled { color: #555; }
+  }
+
+  // newsletter (le rouge brique passait sur fond sombre)
+  .newsletter {
+    background: transparent;
+    color: #f0f0f0;
+    p { color: #f0f0f0; }
+  }
+
+  // Forme/cartes : surfaces
+  .accordion-panel, .accordion-trigger { color: #f0f0f0; }
+
+  // Hovers : aucun ne doit eclaircir le fond en mode sombre.
+  // On utilise un gris plus fonce ou un changement de couleur de texte.
+  .icon-btn:hover,
+  .pagination li button:hover,
+  .accordion-trigger:hover,
+  .btn-ghost:hover,
+  .btn-fav-large:hover,
+  .search-clear:hover {
+    background: #3a3a3a !important;
+    color: #f4a96e !important;
+  }
+  .event-fav:hover {
+    background: #2a2a2a !important;
+  }
+  .event-card:hover {
+    background: #303030;
+  }
+}

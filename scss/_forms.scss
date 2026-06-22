@@ -1,0 +1,229 @@
+//
+// FORMS + FAQ + NEWSLETTER
+//
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'sass:color';
+
+// Formulaire générique
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $s-3;
+  margin: 0 0 $s-6;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: $s-1;
+  label {
+    font-weight: 700;
+    font-size: $fs-small;
+    color: $color-noir;
+  }
+  .help {
+    font-size: $fs-xsmall;
+    color: $color-muted;
+  }
+  .error-message {
+    font-size: $fs-xsmall;
+    color: $color-error;
+    font-weight: 600;
+    display: none;
+    &[data-visible="true"] { display: block; }
+  }
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.75rem $s-4;
+  border: 1.5px solid $color-line;
+  border-radius: $r-pill;
+  background: #fff;
+  font-family: $font-base;
+  font-size: $fs-small;
+  color: $color-noir;
+  min-height: 44px;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+  &::placeholder { color: $color-muted; }
+  &:focus {
+    outline: none;
+    border-color: $color-violet;
+    box-shadow: 0 0 0 3px rgba(163, 107, 242, 0.18);
+  }
+  &[aria-invalid="true"] {
+    border-color: $color-error;
+    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.15);
+  }
+}
+
+textarea {
+  border-radius: $r-md;
+  resize: vertical;
+  min-height: 110px;
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23400101' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right $s-4 center;
+  background-size: 14px;
+  padding-right: 2.5rem;
+}
+
+//Boutons
+.btn {
+  @include button-base;
+  align-self: flex-start;
+}
+.btn-primary {
+  @include button-colored($color-ocre, #fff);
+}
+.btn-secondary {
+  @include button-colored($color-noir, #fff);
+}
+.btn-ghost {
+  @include button-base;
+  background: transparent;
+  color: $color-brique;
+  border: 1.5px solid $color-line;
+  &:hover { background: $color-bg-soft; }
+}
+
+// Accordéon FAQ
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: $s-2;
+  margin: 0 0 $s-6;
+}
+
+.accordion {
+  border: 1.5px solid $color-line;
+  border-radius: $r-md;
+  overflow: hidden;
+  background: #fff;
+  transition: border-color $transition-fast;
+  &[data-open="true"] {
+    border-color: color.adjust($color-violet, $alpha: -0.5);
+  }
+}
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $s-3;
+  padding: $s-3 $s-4;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-family: $font-base;
+  font-weight: 600;
+  font-size: $fs-small;
+  color: $color-noir;
+  line-height: 1.4;
+  cursor: pointer;
+  min-height: 44px;
+  &:hover { background: $color-bg-soft; }
+  &:focus-visible { @include focus-ring; outline-offset: -3px; }
+  svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: $color-brique;
+    transition: transform $transition-base;
+  }
+  &[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+}
+
+.accordion-panel {
+  padding: 0 $s-4 $s-4;
+  font-size: $fs-small;
+  color: $color-noir;
+  line-height: 1.6;
+  &[hidden] { display: none; }
+}
+
+// Newsletter
+.newsletter {
+  text-align: center;
+  margin: $s-7 auto;
+  max-width: 480px;
+  padding: 0 $s-4;
+  p {
+    font-size: $fs-small;
+    color: $color-noir;
+    margin-bottom: $s-3;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: $s-3;
+    align-items: center;
+    @include tablet {
+      flex-direction: row;
+      gap: $s-2;
+    }
+  }
+  input { flex: 1; }
+  .btn { align-self: stretch; @include tablet { align-self: auto; }}
+}
+
+// Status feedback (a11y)
+.form-feedback {
+  margin-top: $s-3;
+  font-size: $fs-small;
+  font-weight: 600;
+  &[data-status="success"] { color: $color-success; }
+  &[data-status="error"]   { color: $color-error; }
+}
+
+[data-theme="dark"] {
+  .form-group {
+    label { color: #f0f0f0; }
+    input, select, textarea {
+      background: #2a2a2a;
+      color: #f0f0f0;
+      border-color: rgba(255,255,255,0.18);
+      &::placeholder { color: #b8b8b8; }
+    }
+  }
+  .accordion {
+    background: #2a2a2a;
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  }
+  .accordion-trigger {
+    color: #f0f0f0;
+    svg { color: #f0f0f0; }   // chevron blanc, fini le brique illisible
+  }
+  .accordion-panel { color: #f0f0f0; }
+
+  .newsletter {
+    p { color: #f0f0f0; }
+    input { background: #2a2a2a; color: #f0f0f0; border-color: rgba(255,255,255,0.18); }
+    input::placeholder { color: #b8b8b8; }
+  }
+
+  .btn-primary {
+    background: #e07a4f;
+    color: #1a1a1a;
+    &:hover { background: #f4a96e; }
+  }
+  .btn-secondary {
+    background: #f4a96e;
+    color: #1a1a1a;
+    &:hover { background: #ffc491; }
+  }
+}

@@ -1,0 +1,246 @@
+// 
+// CARDS — Cartes événements
+// 
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.events-grid {
+  @include grid-responsive(280px, $s-5);
+  margin: $s-4 0;
+}
+
+// Carrousel horizontal sur mobile 
+// Concerne uniquement A l'affiche (#affiche-grid) et Vous aimeriez aussi
+// (#related-grid). #results-grid garde la grille classique (paginee).
+@media (max-width: #{$bp-tablet - 1px}) {
+  #affiche-grid,
+  #related-grid {
+    display: flex;
+    grid-template-columns: none;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    gap: $s-4;
+    margin-inline: -$s-4;
+    padding: $s-2 $s-4 $s-4;
+    scroll-padding-inline: $s-4;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;          // Firefox
+    &::-webkit-scrollbar { display: none; }  // Chrome/Safari
+
+    > .event-card {
+      flex: 0 0 85%;
+      max-width: 320px;
+      scroll-snap-align: start;
+    }
+  }
+}
+
+// Carte 
+.event-card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  // L'article est cliquable mais le focus va sur le lien ↓
+  &:focus-within {
+    box-shadow: $shadow-lg;
+    transform: translateY(-2px);
+  }
+}
+
+.event-card-link-overlay {
+  // Lien invisible en surcouche (pattern accessibilité : seul le titre porte le label)
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  &:focus-visible {
+    outline: 3px solid $color-focus;
+    outline-offset: -3px;
+    border-radius: $r-md;
+  }
+}
+
+.event-img {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  background: linear-gradient(135deg, #C9C0B7 0%, #B5ACA3 100%);
+  overflow: hidden;
+  // <picture> est inline par defaut ; display: contents rend l element transparent
+  // pour le layout : le <img> herite directement de .event-img comme parent.
+  picture {
+    display: contents;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  &.is-loading { @include skeleton; }
+}
+
+// Badge catégorie
+.event-badge {
+  position: absolute;
+  top: $s-2;
+  right: $s-2;
+  background: $color-violet;       // défaut : Concert (violet, doc UI)
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: $r-pill;
+  text-transform: lowercase;
+  letter-spacing: 0.5px;
+  z-index: 2;
+  &--concert    { background: $color-violet; }
+  &--exposition { background: $color-ocre; }
+  &--spectacle  { background: $color-brique; }
+  &--default    { background: $color-muted; }
+}
+
+// Bouton favoris (sur les cartes)
+.event-fav {
+  position: absolute;
+  top: $s-2;
+  left: $s-2;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.95);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: $shadow-soft;
+  cursor: pointer;
+  transition: transform $transition-fast, background-color $transition-fast;
+  &:hover { transform: scale(1.08); background: #fff; }
+  &:focus-visible { @include focus-ring; }
+  svg {
+    width: 18px;
+    height: 18px;
+    color: $color-violet;
+    transition: fill $transition-fast;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  &[aria-pressed="true"] svg {
+    fill: $color-violet;
+  }
+}
+
+// Body de la carte
+.event-body {
+  padding: $s-4;
+  display: flex;
+  flex-direction: column;
+  gap: $s-2;
+  flex: 1;
+}
+.event-title {
+  font-size: $fs-h3;
+  font-weight: 700;
+  color: $color-noir;
+  margin: 0;
+  @include line-clamp(2);
+}
+.event-meta {
+  font-size: $fs-xsmall;
+  color: $color-muted;
+  margin: 0;
+}
+.event-link {
+  margin-top: auto;
+  color: $color-brique;
+  font-weight: 700;
+  font-size: $fs-xsmall;
+  display: inline-flex;
+  align-items: center;
+  gap: $s-1;
+  position: relative;
+  z-index: 2; // au-dessus de l'overlay si besoin
+}
+
+// Skeleton card
+.skeleton-card {
+  @include card;
+  .skeleton-line {
+    height: 14px;
+    border-radius: $r-sm;
+    margin: $s-2 $s-4;
+    @include skeleton;
+    &.short { width: 40%; }
+  }
+  .skeleton-img {
+    aspect-ratio: 16 / 11;
+    @include skeleton;
+  }
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $s-1;
+  list-style: none;
+  margin: $s-6 0;
+  padding: 0;
+  flex-wrap: wrap;
+  li button, li a {
+    min-width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 $s-2;
+    border-radius: $r-sm;
+    background: none;
+    border: 0;
+    color: $color-noir;
+    font-weight: 600;
+    font-size: $fs-small;
+    cursor: pointer;
+    text-decoration: none;
+    &:hover { background: $color-bg-soft; }
+    &:focus-visible { @include focus-ring; }
+    &[aria-current="page"], &[aria-current="true"] {
+      color: $color-terre;
+      font-weight: 800;
+    }
+    &:disabled { color: $color-placeholder; cursor: not-allowed; }
+  }
+  .pagination-ellipsis {
+    min-width: 24px;
+    color: $color-muted;
+    font-weight: 600;
+    user-select: none;
+    padding: 0 $s-1;
+  }
+}
+
+// Mode sombre cards
+[data-theme="dark"] {
+  .event-card {
+    background: #2a2a2a;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  }
+  .event-title { color: #f0f0f0; }
+  .event-meta  { color: #b8b8b8; }
+  .event-link  { color: #f4a96e; }
+  .pagination button {
+    background: #2a2a2a;
+    color: #f0f0f0;
+    border-color: rgba(255,255,255,0.10);
+  }
+  .pagination .pagination-ellipsis { color: #b8b8b8; }
+  .skeleton-card .skeleton-img,
+  .skeleton-card .skeleton-line {
+    background: linear-gradient(90deg, #2a2a2a 0%, #3a3a3a 50%, #2a2a2a 100%);
+    background-size: 600px 100%;
+  }
+}

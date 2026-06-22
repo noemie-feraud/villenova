@@ -1,0 +1,110 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+$footer-bg:         #0a0a0a;
+$footer-bg-2:       #161616;
+$footer-text:       #e8e8e8;
+$footer-text-muted: #b8b8b8;
+$footer-link:       #f5cfa3;
+$footer-link-hover: #ffd9b3;
+$footer-divider:    rgba(255, 255, 255, 0.10);
+
+.site-footer {
+  background: $footer-bg;
+  color: $footer-text;
+  padding: $s-6 0 0;
+  margin-top: $s-7;
+  font-size: $fs-small;
+  line-height: 1.55;
+}
+
+.footer-inner { @include container; }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $s-5;
+  padding-bottom: $s-6;
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+    gap: $s-6;
+  }
+  @include desktop {
+    grid-template-columns: 1fr 1fr 1.4fr;
+    align-items: start;
+    gap: $s-7;
+  }
+}
+
+.footer-section {
+  h2, h3 {
+    font-size: $fs-small;
+    font-weight: 800;
+    color: $footer-text;
+    margin: 0 0 $s-3;
+    border-bottom: 1px solid $footer-divider;
+    padding-bottom: $s-1;
+    display: inline-block;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  p {
+    margin: $s-1 0;
+    color: $footer-text;
+    font-weight: 500;
+  }
+  ul {
+    list-style: none;
+    margin: $s-3 0 0;
+    padding: 0;
+  }
+  a {
+    color: $footer-link;
+    font-weight: 600;
+    display: inline-block;
+    margin: 2px 0;
+    &:hover {
+      text-decoration: underline;
+      color: $footer-link-hover;
+    }
+    &:focus-visible {
+      outline: 2px solid $footer-link-hover;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.footer-tagline {
+  font-weight: 700;
+  color: $footer-text;
+  margin-top: $s-3;
+  font-size: $fs-base;
+  line-height: 1.4;
+}
+
+.footer-legal {
+  margin-top: 0;
+  padding: $s-5 0 $s-3;
+  border-top: 1px solid $footer-divider;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: $footer-text-muted;
+
+  h2, h3 {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: $footer-text;
+    margin: 0 0 $s-2;
+    letter-spacing: 0.08em;
+    border: 0;
+    padding: 0;
+    text-transform: uppercase;
+  }
+  p { margin: 0; }
+  a {
+    color: $footer-link;
+    text-decoration: underline;
+    &:hover { color: $footer-link-hover; }
+  }
+}

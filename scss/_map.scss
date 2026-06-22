@@ -1,0 +1,128 @@
+//
+// MAP — Cartographie Leaflet
+// 
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Conteneur principal (homepage)
+.city-map-section {
+  margin: $s-7 0 $s-6;
+  h2 {
+    margin-bottom: $s-2;
+  }
+  .map-intro {
+    color: $color-muted;
+    font-size: $fs-small;
+    margin-bottom: $s-4;
+  }
+}
+
+.map-container {
+  width: 100%;
+  height: 320px;
+  border-radius: $r-md;
+  overflow: hidden;
+  border: 1.5px solid $color-line;
+  box-shadow: $shadow-card;
+  background: $color-bg-soft;
+
+  @include tablet  { height: 420px; }
+  @include desktop { height: 460px; }
+
+  // Override léger du focus de Leaflet pour la cohérence WCAG
+  .leaflet-marker-icon:focus,
+  .leaflet-control a:focus-visible {
+    outline: 3px solid $color-focus !important;
+    outline-offset: 2px;
+  }
+}
+
+// Mini-carte (page détail)
+.event-map-container {
+  width: 100%;
+  height: 240px;
+  border-radius: $r-md;
+  overflow: hidden;
+  border: 1.5px solid $color-line;
+  box-shadow: $shadow-card;
+  margin: $s-3 0 0;
+
+  @include tablet { height: 320px; }
+}
+
+// Carte du footer (place du placeholder StreetMap)
+.footer-map-real {
+  width: 100%;
+  height: 180px;
+  border-radius: $r-sm;
+  overflow: hidden;
+  border: 1px solid #5A0808;
+  margin-top: $s-3;
+  // Dégrise les tuiles en thème footer sombre pour la cohérence
+  filter: saturate(0.85) brightness(0.95);
+}
+
+// Marqueur personnalisé (icône en pin)
+.va-marker-wrapper {
+  background: transparent;
+  border: none;
+  // Évite que Leaflet ajoute ses propres styles
+}
+.va-marker {
+  width: 32px;
+  height: 44px;
+  display: block;
+  // Petit drop-shadow pour détacher de la carte
+  filter: drop-shadow(0 2px 4px rgba(64, 1, 1, 0.4));
+  transition: transform $transition-fast;
+  &:hover {
+    transform: scale(1.15);
+  }
+}
+
+// Popup Leaflet
+.leaflet-popup-content-wrapper {
+  border-radius: $r-md !important;
+  box-shadow: $shadow-lg !important;
+  font-family: $font-base;
+}
+.leaflet-popup-content {
+  margin: $s-4 !important;
+  font-family: $font-base !important;
+  font-size: $fs-small !important;
+  line-height: 1.5 !important;
+  color: $color-noir;
+}
+
+.map-popup {
+  display: flex;
+  flex-direction: column;
+  gap: $s-1;
+  min-width: 180px;
+}
+.map-popup-title {
+  font-size: $fs-h3 !important;
+  font-weight: 800 !important;
+  color: $color-brique !important;
+  margin: 0 0 $s-1 !important;
+  line-height: 1.3 !important;
+}
+.map-popup-meta {
+  font-size: $fs-xsmall;
+  color: $color-muted;
+  margin: 0 0 $s-2;
+}
+.map-popup-link {
+  display: inline-block;
+  color: $color-brique;
+  font-weight: 700;
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+// Attribution OSM en bas-droit
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  a { color: $color-brique !important; }
+}

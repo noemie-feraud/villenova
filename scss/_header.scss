@@ -1,0 +1,338 @@
+// 
+// HEADER — Universel & sticky
+// 
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid $color-line;
+}
+
+.header-inner {
+  @include container;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: $s-3;
+  padding-bottom: $s-3;
+  gap: $s-3;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: $color-noir;            // suit la couleur du texte du header
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  &:hover { text-decoration: none; }
+}
+.logo-img {
+  display: inline-block;
+  // Hauteur clamp : plus petit en mobile, plus grand en desktop
+  height: clamp(36px, 6vw, 50px);
+  aspect-ratio: 208 / 50;
+  background-color: currentColor;
+  -webkit-mask: url('../assets/images/logo.svg') no-repeat left center / contain;
+          mask: url('../assets/images/logo.svg') no-repeat left center / contain;
+  transition: background-color 200ms ease;
+}
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px; height: 32px;
+  background: $color-noir;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 900;
+}
+.logo-arrow {
+  color: $color-ocre;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+// Nav desktop (cachée en mobile) 
+.main-nav {
+  display: none;
+  @include desktop {
+    // Positionnement absolu pour centrer dans le viewport entier
+    // peu importe la largeur du logo ou des icones a droite
+    display: flex;
+    gap: $s-5;
+    align-items: center;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  a {
+    color: $color-noir;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: $s-2 $s-3;
+    border-radius: $r-sm;
+    &:hover { color: $color-brique; text-decoration: none; }
+    &[aria-current="page"] {
+      color: $color-terre;
+      &::after {
+        content: '';
+        display: block;
+        height: 2px;
+        background: $color-terre;
+        margin-top: 2px;
+      }
+    }
+  }
+}
+
+// Header icons
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: $s-3;
+}
+
+.icon-btn {
+  background: none;
+  border: 0;
+  padding: $s-2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-noir;
+  border-radius: $r-sm;
+  min-width: 44px;
+  min-height: 44px;
+  transition: background-color $transition-fast;
+  &:hover { background: $color-bg-soft; }
+  &:focus-visible { @include focus-ring; }
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.burger-btn {
+  @include desktop { display: none; }
+}
+
+// Menu mobile (drawer)
+.mobile-nav {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.65);
+
+  &[data-open="true"] { display: block; }
+
+  @include desktop {
+    &, &[data-open="true"] { display: none; }
+  }
+}
+
+.mobile-nav-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 85vw);
+  background: $color-bg;
+  padding: $s-6 $s-5;
+  display: flex;
+  flex-direction: column;
+  gap: $s-4;
+  overflow-y: auto;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.3);
+}
+
+.mobile-nav-close {
+  align-self: flex-end;
+  background: none;
+  border: 0;
+  padding: $s-2;
+  cursor: pointer;
+  color: $color-noir;
+  border-radius: $r-sm;
+  &:hover { background: $color-bg-soft; }
+  &:focus-visible { @include focus-ring; }
+  svg { width: 26px; height: 26px; }
+}
+
+.mobile-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $s-2;
+  a {
+    display: block;
+    padding: $s-4;
+    color: $color-noir;
+    font-weight: 700;
+    font-size: 1.125rem;
+    border-radius: $r-sm;
+    text-decoration: none;
+    &:hover { background: $color-bg-soft; }
+    &[aria-current="page"] {
+      background: $color-bg-soft;
+      color: $color-terre;
+    }
+  }
+}
+
+// Search overlay
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);   // backdrop neutre, plus de teinte rouge
+  z-index: $z-modal;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: $s-7 $s-4;
+  &[data-open="true"] {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+  }
+}
+.search-overlay-inner {
+  background: #fff;
+  border-radius: $r-md;
+  padding: $s-5;
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $s-3;
+  box-shadow: $shadow-lg;
+  input {
+    flex: 1;
+    border: 0;
+    font-size: 1rem;
+    padding: $s-2;
+    &:focus { outline: none; }
+    // Remplace la croix bleue native par un X ocre de la charte
+    &::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      height: 18px;
+      width: 18px;
+      margin-left: 8px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D9763D' stroke-width='2.6' stroke-linecap='round'><line x1='18' y1='6' x2='6' y2='18'/><line x1='6' y1='6' x2='18' y2='18'/></svg>");
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+  }
+  button {
+    background: none;
+    border: 0;
+    color: $color-noir;
+    cursor: pointer;
+    padding: $s-2;
+    &:focus-visible { @include focus-ring; }
+  }
+}
+
+// Suggestions dans l'overlay - prennent toute la largeur sous l'input
+.overlay-suggestions {
+  flex-basis: 100%;
+  list-style: none;
+  margin: $s-3 0 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  border-top: 1px solid $color-line;
+  &[data-open="false"] { display: none; }
+  li button {
+    width: 100%;
+    text-align: left;
+    padding: $s-3 $s-4;
+    background: none;
+    border: 0;
+    color: $color-noir;
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: $r-sm;
+    &:hover { background: $color-bg-soft; }
+    &:focus-visible { @include focus-ring; }
+  }
+  .suggestion-empty {
+    padding: $s-3 $s-4;
+    color: $color-muted;
+    font-style: italic;
+    font-size: 0.9375rem;
+  }
+}
+
+// Mode sombre header
+[data-theme="dark"] {
+  .site-header {
+    background: rgba(26, 26, 26, 0.92);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .logo { color: #f0f0f0; }
+  .main-nav a {
+    color: #f0f0f0;
+    &:hover { color: #f4a96e; }
+    &[aria-current="page"] { color: #f4a96e; &::after { background: #f4a96e; } }
+  }
+  .icon-btn { color: #f0f0f0; }
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.08); }
+  .mobile-nav { background: rgba(0, 0, 0, 0.8); }
+  .mobile-nav-panel {
+    background: #1a1a1a;
+    color: #f0f0f0;
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.6);
+  }
+  .mobile-nav-close {
+    color: #f0f0f0;
+    &:hover { background: #3a3a3a; color: #f4a96e; }
+  }
+  .mobile-nav-list a {
+    color: #f0f0f0;
+    &:hover { background: #3a3a3a; color: #f4a96e; }
+    &[aria-current="page"] { background: #3a3a3a; color: #f4a96e; }
+  }
+  .mobile-nav-close { color: #f0f0f0; }
+  .search-overlay { background: rgba(0, 0, 0, 0.75); }
+  .search-overlay-inner {
+    background: #2a2a2a;
+    color: #f0f0f0;
+    input {
+      background: transparent;
+      color: #f0f0f0;
+      caret-color: #f4a96e;
+      &::-webkit-search-cancel-button {
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4a96e' stroke-width='2.6' stroke-linecap='round'><line x1='18' y1='6' x2='6' y2='18'/><line x1='6' y1='6' x2='18' y2='18'/></svg>");
+      }
+    }
+    input::placeholder { color: #b8b8b8; }
+    button {
+      color: #f0f0f0;
+      &:hover { background: #3a3a3a; color: #f4a96e; }
+    }
+  }
+  .overlay-suggestions {
+    border-top-color: rgba(255, 255, 255, 0.12);
+    li button {
+      color: #f0f0f0;
+      &:hover { background: #3a3a3a; color: #f4a96e; }
+    }
+  }
+}

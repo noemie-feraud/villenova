@@ -1,0 +1,178 @@
+// 
+// HERO + RECHERCHE + FILTRES
+// 
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Hero
+.hero {
+  padding: $s-6 0 $s-5;
+  @include tablet { padding: $s-7 0 $s-6; }
+}
+
+.hero-title {
+  font-size: $fs-hero;
+  font-weight: 900;
+  color: $color-noir;
+  line-height: 1.1;
+  margin: 0 0 $s-4;
+  letter-spacing: -0.5px;
+  @include tablet  { font-size: clamp(2rem, 4vw, 3rem); }
+  @include desktop { font-size: clamp(2.5rem, 5vw, 4rem); }
+  .vibrez { color: $color-violet-deco; }  // Large text (>=24px bold) : ratio 3:1 suffit, violet decoratif OK
+  span { display: block; }
+}
+
+// Search bar (input prédictif)
+.search-form {
+  position: relative;
+  margin: 0 0 $s-5;
+  display: flex;
+  align-items: center;
+  gap: $s-3;
+  background: #fff;
+  border: 1.5px solid $color-line;
+  border-radius: $r-pill;
+  padding: 0 $s-4;
+  min-height: 48px;
+  transition: border-color $transition-fast;
+  &:focus-within {
+    border-color: $color-violet;
+    box-shadow: 0 0 0 3px rgba(163, 107, 242, 0.18);
+  }
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-family: $font-base;
+  font-size: $fs-small;
+  color: $color-noir;
+  padding: 0.625rem 0;
+  &::placeholder { color: $color-muted; font-style: italic; }
+  &:focus { outline: none; }
+  // Croix native du <input type="search"> aux couleurs de la charte
+  &::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    margin-left: 8px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D9763D' stroke-width='2.6' stroke-linecap='round'><line x1='18' y1='6' x2='6' y2='18'/><line x1='6' y1='6' x2='18' y2='18'/></svg>");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+}
+.search-icon-left {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: $color-muted;
+  pointer-events: none;
+}
+.search-clear {
+  flex-shrink: 0;
+  background: none;
+  border: 0;
+  padding: $s-1;
+  color: $color-muted;
+  display: none;
+  border-radius: 50%;
+  &[data-visible="true"] { display: inline-flex; align-items: center; justify-content: center; }
+  &:focus-visible { @include focus-ring; }
+}
+
+// Suggestions de recherche 
+.search-suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid $color-line;
+  border-radius: $r-md;
+  box-shadow: $shadow-lg;
+  list-style: none;
+  margin: 0;
+  padding: $s-2;
+  z-index: 50;
+  max-height: 300px;
+  overflow-y: auto;
+  display: none;
+  &[data-open="true"] { display: block; }
+  li button {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    padding: $s-2 $s-3;
+    border-radius: $r-sm;
+    color: $color-noir;
+    font-size: $fs-small;
+    cursor: pointer;
+    &:hover, &:focus-visible { background: $color-bg-soft; outline: none; }
+  }
+}
+
+// Filtres tags 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $s-2;
+  margin: 0 0 $s-5;
+  padding: 0;
+  list-style: none;
+  @include tablet { gap: $s-3; }
+}
+.tag-btn {
+  padding: 0.5625rem 1.125rem;
+  border-radius: $r-pill;
+  background: lighten($color-ocre, 30%);
+  color: $color-brique;
+  font-size: $fs-xsmall;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all $transition-fast;
+  min-height: 38px;
+  &:hover {
+    background: lighten($color-terre, 25%);
+    border-color: $color-terre;
+  }
+  &[aria-pressed="true"] {
+    background: $color-terre;
+    color: #fff;
+  }
+  &:focus-visible { @include focus-ring; }
+}
+
+[data-theme="dark"] {
+  .hero {
+    background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+  }
+  .hero-title { color: #f0f0f0; }
+  .search-form {
+    background: #2a2a2a !important;
+    border-color: rgba(255,255,255,0.18) !important;
+  }
+  .search-input {
+    background: transparent !important;
+    color: #f0f0f0 !important;
+    &::placeholder { color: #b8b8b8 !important; }
+    &::-webkit-search-cancel-button {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4a96e' stroke-width='2.6' stroke-linecap='round'><line x1='18' y1='6' x2='6' y2='18'/><line x1='6' y1='6' x2='18' y2='18'/></svg>");
+    }
+  }
+  .tag-btn {
+    background: rgba(217, 105, 65, 0.20);
+    color: #f0f0f0;
+    &[aria-pressed="true"] { background: #e07a4f; color: #fff; }
+  }
+  .search-suggestions {
+    background: #2a2a2a;
+    li button { color: #f0f0f0; &:hover { background: #3a3a3a; } }
+  }
+}

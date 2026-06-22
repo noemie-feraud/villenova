@@ -1,0 +1,23 @@
+// 
+// VILLENOVA — Feuille de style principale
+// Compile : sass --watch scss/style.scss css/style.css
+// 
+
+// Tokens & utilities
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Base
+@use 'base';
+
+// Layout
+@use 'header';
+@use 'footer';
+
+// Composants
+@use 'hero';
+@use 'cards';
+@use 'forms';
+@use 'detail';
+@use 'favoris';
+@use 'map';

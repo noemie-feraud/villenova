@@ -1,0 +1,56 @@
+//
+// FAVORIS — Page coups de cœur
+// 
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.favoris-page {
+  padding: $s-5 0;
+}
+
+.favoris-header {
+  text-align: center;
+  margin-bottom: $s-6;
+  h1 {
+    font-size: $fs-h1;
+    color: $color-brique;
+    margin-bottom: $s-1;
+    @include tablet { font-size: 2rem; }
+  }
+  p {
+    color: $color-muted;
+    font-size: $fs-small;
+    margin: 0;
+  }
+}
+
+// État vide
+.empty-favoris {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: $s-7 $s-4;
+  svg {
+    width: 100px;
+    height: 100px;
+    color: $color-noir;
+    margin-bottom: $s-4;
+  }
+  p {
+    color: $color-muted;
+    font-size: $fs-small;
+    max-width: 320px;
+    line-height: 1.6;
+  }
+  .btn {
+    margin-top: $s-4;
+  }
+}
+
+[data-theme="dark"] {
+  .favoris-header h1 { color: #f0f0f0; }
+  .favoris-header p  { color: #b8b8b8; }
+  .empty-favoris p   { color: #f0f0f0; }
+  .empty-favoris svg { color: #f4a96e; }  // coeur ocre clair (charte)
+}

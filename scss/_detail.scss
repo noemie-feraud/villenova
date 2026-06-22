@@ -1,0 +1,237 @@
+// 
+// EVENT DETAIL — Fiche détaillée
+// 
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.detail {
+  padding: $s-5 0 $s-7;
+}
+
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $s-3;
+  margin-bottom: $s-4;
+  .detail-title {
+    font-size: 1.375rem;
+    font-weight: 900;
+    color: $color-brique;
+    line-height: 1.2;
+    margin: 0;
+    flex: 1;
+    @include tablet { font-size: 2rem; }
+  }
+}
+
+.detail-img {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #C9C0B7 0%, #B5ACA3 100%);
+  border-radius: $r-md;
+  overflow: hidden;
+  margin-bottom: $s-5;
+  // <picture> transparent dans le layout (cf. _cards.scss)
+  picture {
+    display: contents;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.detail-info {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $s-4;
+  margin-bottom: $s-5;
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.detail-info-item {
+  background: $color-bg-soft;
+  border-radius: $r-md;
+  padding: $s-4;
+  dt {
+    font-size: $fs-xsmall;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: $color-brique;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  dd {
+    margin: 0;
+    color: $color-noir;
+    font-size: $fs-small;
+    line-height: 1.5;
+  }
+}
+
+.detail-description {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: $color-noir;
+  margin: 0 0 $s-5;
+}
+
+.detail-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $s-3;
+  margin: 0 0 $s-7;
+  align-items: center;
+}
+
+// Bloc video teaser (consigne Jour 2 eco-conception)
+.detail-video {
+  margin: $s-6 0;
+  h2 {
+    margin-bottom: $s-3;
+    color: $color-brique;
+  }
+  video {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    border-radius: $r-md;
+    background: $color-noir;
+    box-shadow: $shadow-card;
+  }
+}
+
+.btn-reserve {
+  @include button-base;
+  background: $color-ocre;
+  color: #fff;
+  font-size: 1rem;
+  padding: 0.875rem $s-6;
+  &:hover { filter: brightness(1.08); color: #fff; }
+}
+
+.btn-fav-large {
+  @include button-base;
+  background: transparent;
+  color: $color-brique;
+  border: 1.5px solid $color-line;
+  &:hover { background: $color-bg-soft; }
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: $color-violet;
+    stroke-width: 2;
+  }
+  &[aria-pressed="true"] {
+    background: lighten($color-violet, 28%);
+    border-color: $color-violet;
+    svg { fill: $color-violet; }
+  }
+}
+
+// Bloc mobilité éco-responsable
+.responsible {
+  background: $color-bg-soft;
+  border-radius: $r-md;
+  padding: $s-5;
+  margin: 0 0 $s-7;
+  h2 {
+    margin-top: 0;
+    color: $color-brique;
+    font-size: 1.125rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $s-2;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: $s-3;
+    padding: $s-3 $s-4;
+    background: #fff;
+    border: 1.5px solid $color-line;
+    border-radius: $r-pill;
+    font-size: $fs-small;
+    color: $color-noir;
+  }
+  .check-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: $color-brique;
+  }
+}
+
+// Section "vous aimeriez aussi"
+.related {
+  margin-top: $s-7;
+  h2 {
+    text-align: center;
+    margin-bottom: $s-5;
+  }
+}
+
+// Breadcrumbs
+.breadcrumbs {
+  font-size: $fs-xsmall;
+  color: $color-muted;
+  margin: $s-4 0 $s-2;
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $s-1;
+  }
+  li {
+    &::after {
+      content: '>';
+      margin-left: $s-1;
+      color: $color-placeholder;
+    }
+    &:last-child::after { content: ''; }
+    &:last-child { color: $color-noir; font-weight: 700; }
+  }
+  a {
+    color: $color-muted;
+    font-weight: 600;
+  }
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: $s-1;
+  color: $color-brique;
+  font-weight: 600;
+  font-size: $fs-small;
+  margin: 0 0 $s-4;
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+  svg { width: 14px; height: 14px; }
+}
+
+[data-theme="dark"] {
+  .detail-title { color: #f0f0f0; }
+  .detail-info-item { background: #2a2a2a; box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
+  .detail-info-item dt { color: #f4a96e; }
+  .detail-info-item dd { color: #f0f0f0; }
+  .detail-description  { color: #f0f0f0; }
+  .btn-reserve         {
+    background: $color-brique; // brique fonce de la charte
+    color: #ffffff;            // texte clair, contraste 12:1
+    &:hover { background: #a92208; color: #ffffff; }
+  }
+  .btn-fav-large       { background: #2a2a2a; color: #f0f0f0; border-color: rgba(255,255,255,0.18); }
+  .responsible         { background: #3a3a3a; color: #f0f0f0; h2 { color: #f4a96e; } }
+}
